@@ -1,0 +1,55 @@
+/* 메인(index.html) 전용 스타일 */
+
+/* 소개 영역 */
+.hero { padding: 40px 0 28px; }
+.hero h1 {
+  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  font-weight: 800; letter-spacing: -0.045em; line-height: 1.1;
+}
+.hero p { margin: 14px 0 24px; color: var(--ink-soft); max-width: 46ch; }
+
+/* 요약 숫자 */
+.facts {
+  display: flex; flex-wrap: wrap; gap: 14px 48px;
+  padding: 22px 0; margin-bottom: 36px;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.fact b { display: block; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
+.fact span { font-size: 0.88rem; color: var(--ink-soft); }
+
+/* 본문 2단 */
+.layout { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; }
+.head { display: flex; justify-content: space-between; align-items: baseline; }
+.more { font-size: 0.88rem; color: var(--accent); font-weight: 600; }
+
+/* 최근 기록 */
+.log { list-style: none; background: var(--surface); border-radius: 18px; padding: 8px 20px; }
+.log li {
+  display: grid; grid-template-columns: 52px 1fr auto; gap: 14px; align-items: center;
+  padding: 14px 0; border-bottom: 1px solid var(--line);
+}
+.log li:last-child { border-bottom: none; }
+.cover {
+  width: 52px; height: 52px; border-radius: 10px; background: var(--cover-bg);
+  display: grid; place-items: center; font-size: 1.3rem; color: var(--ink-soft); overflow: hidden;
+}
+.cover img { width: 100%; height: 100%; object-fit: cover; }
+.song { font-weight: 700; line-height: 1.3; }
+.artist { font-size: 0.88rem; color: var(--ink-soft); }
+.tags { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.when { font-size: 0.82rem; color: var(--ink-soft); text-align: right; white-space: nowrap; }
+
+/* 이번 달 순위 막대 */
+.rank { list-style: none; margin-bottom: 36px; }
+.rank li { margin-bottom: 14px; }
+.rank .row { display: flex; justify-content: space-between; font-size: 0.95rem; margin-bottom: 5px; }
+.rank .row span:last-child { color: var(--ink-soft); }
+.track { height: 8px; background: var(--bar-bg); border-radius: 99px; overflow: hidden; }
+.fill { height: 100%; background: var(--accent); border-radius: 99px; }
+.w100 { width: 100%; }
+.w67  { width: 67%; }
+.w33  { width: 33%; }
+
+@media (max-width: 760px) {
+  .layout { grid-template-columns: 1fr; gap: 32px; }
+}

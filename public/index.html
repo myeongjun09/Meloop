@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meloop · 메인</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+  <header class="nav">
+    <a class="logo" href="index.html">Meloop</a>
+    <nav class="menu" aria-label="메인 메뉴">
+      <a href="index.html" aria-current="page">홈</a>
+      <a href="search.html">검색</a>
+      <a href="record.html">기록하기</a>
+      <a href="history.html">기록 목록</a>
+      <a href="statistics.html">통계</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Your Music,<br>Your Moments.</h1>
+      <p>들은 곡을 그때의 기분, 상황과 함께 남겨 두면 나중에 그 순간에 맞는 노래를 다시 찾을 수 있어요.</p>
+      <a class="btn" href="record.html">지금 들은 곡 기록하기</a>
+    </section>
+
+    <!-- 요약 (임시 값: 나중에 DB 결과로 교체) -->
+    <section class="facts" aria-label="청취 요약">
+      <div class="fact"><b>87건</b><span>전체 청취 기록</span></div>
+      <div class="fact"><b>23건</b><span>이번 달 청취</span></div>
+      <div class="fact"><b>NewJeans</b><span>가장 많이 들은 아티스트</span></div>
+    </section>
+
+    <div class="layout">
+      <!-- 최근 들은 곡 5건 (임시 값) -->
+      <section aria-labelledby="recentTitle">
+        <div class="head">
+          <h2 id="recentTitle">최근 들은 곡</h2>
+          <a class="more" href="history.html">전체 보기</a>
+        </div>
+        <ul class="log">
+          <li>
+            <div class="cover">♪</div>
+            <div>
+              <div class="song">Ditto</div>
+              <div class="artist">NewJeans</div>
+              <div class="tags"><span class="tag">평온</span><span class="tag">등교길</span></div>
+            </div>
+            <div class="when">11/09 08:10</div>
+          </li>
+          <li>
+            <div class="cover">♪</div>
+            <div>
+              <div class="song">Blueming</div>
+              <div class="artist">IU</div>
+              <div class="tags"><span class="tag">설렘</span><span class="tag">쉬는 시간</span></div>
+            </div>
+            <div class="when">11/08 13:00</div>
+          </li>
+          <li>
+            <div class="cover">♪</div>
+            <div>
+              <div class="song">Hype Boy</div>
+              <div class="artist">NewJeans</div>
+              <div class="tags"><span class="tag">즐거움</span><span class="tag">운동</span></div>
+            </div>
+            <div class="when">11/08 18:30</div>
+          </li>
+          <li>
+            <div class="cover">♪</div>
+            <div>
+              <div class="song">Shape of You</div>
+              <div class="artist">Ed Sheeran</div>
+              <div class="tags"><span class="tag">집중</span><span class="tag">공부</span></div>
+            </div>
+            <div class="when">11/07 20:15</div>
+          </li>
+          <li>
+            <div class="cover">♪</div>
+            <div>
+              <div class="song">Ditto</div>
+              <div class="artist">NewJeans</div>
+              <div class="tags"><span class="tag">우울</span><span class="tag">잠들기 전</span></div>
+            </div>
+            <div class="when">11/06 23:20</div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 이번 달 TOP 3 (임시 값) -->
+      <aside>
+        <h2>이번 달 기분 TOP 3</h2>
+        <ul class="rank">
+          <li>
+            <div class="row"><span>평온</span><span>9회</span></div>
+            <div class="track"><div class="fill w100"></div></div>
+          </li>
+          <li>
+            <div class="row"><span>즐거움</span><span>6회</span></div>
+            <div class="track"><div class="fill w67"></div></div>
+          </li>
+          <li>
+            <div class="row"><span>집중</span><span>3회</span></div>
+            <div class="track"><div class="fill w33"></div></div>
+          </li>
+        </ul>
+
+        <h2>이번 달 상황 TOP 3</h2>
+        <ul class="rank">
+          <li>
+            <div class="row"><span>공부</span><span>8회</span></div>
+            <div class="track"><div class="fill w100"></div></div>
+          </li>
+          <li>
+            <div class="row"><span>등교길</span><span>5회</span></div>
+            <div class="track"><div class="fill w67"></div></div>
+          </li>
+          <li>
+            <div class="row"><span>잠들기 전</span><span>3회</span></div>
+            <div class="track"><div class="fill w33"></div></div>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+</body>
+</html>
