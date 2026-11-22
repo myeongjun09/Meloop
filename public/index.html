@@ -9,14 +9,19 @@
 </head>
 <body>
 
-  <header class="nav">
+  <header class="site-header">
     <a class="logo" href="index.html">Meloop</a>
-    <nav class="menu" aria-label="메인 메뉴">
-      <a href="index.html" aria-current="page">홈</a>
-      <a href="search.html">검색</a>
-      <a href="record.html">기록하기</a>
-      <a href="history.html">기록 목록</a>
-      <a href="statistics.html">통계</a>
+
+    <!-- 검색바: Enter를 누르면 search.html?q=검색어 로 이동 -->
+    <form class="search-bar" action="search.html" method="get" role="search">
+      <input type="search" name="q" placeholder="곡 제목이나 아티스트를 검색해 보세요" aria-label="곡 검색" autocomplete="off">
+    </form>
+
+    <nav class="user-menu" aria-label="메인 메뉴">
+      <a href="index.html" class="menu-link" aria-current="page">홈</a>
+      <a href="record.html" class="menu-link">기록하기</a>
+      <a href="history.html" class="menu-link">기록 목록</a>
+      <a href="statistics.html" class="menu-link">통계</a>
     </nav>
   </header>
 
