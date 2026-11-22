@@ -1,0 +1,28 @@
+/* 검색 결과 화면(search.html) 전용 스타일 */
+.search-page { padding-top: 24px; }
+.search-page h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 6px; }
+.status { color: var(--ink-soft); margin-bottom: 20px; min-height: 1.6em; }
+
+.results { list-style: none; background: var(--surface); border-radius: 18px; padding: 8px 20px; }
+.results:empty { display: none; }
+.results li {
+  display: grid; grid-template-columns: 64px 1fr auto; gap: 16px; align-items: center;
+  padding: 14px 0; border-bottom: 1px solid var(--line);
+}
+.results li:last-child { border-bottom: none; }
+.results .cover {
+  width: 64px; height: 64px; border-radius: 10px; background: var(--cover-bg);
+  display: grid; place-items: center; font-size: 1.5rem; color: var(--ink-soft); overflow: hidden;
+}
+.results .cover img { width: 100%; height: 100%; object-fit: cover; }
+.results .song { font-weight: 700; line-height: 1.3; }
+.results .artist { font-size: 0.9rem; color: var(--ink-soft); }
+.results .album { font-size: 0.82rem; color: var(--ink-soft); opacity: 0.85; }
+
+.btn-small { padding: 8px 18px; font-size: 0.9rem; white-space: nowrap; }
+
+@media (max-width: 520px) {
+  .results li { grid-template-columns: 52px 1fr; }
+  .results .cover { width: 52px; height: 52px; }
+  .results li .btn { grid-column: 1 / -1; text-align: center; }
+}
