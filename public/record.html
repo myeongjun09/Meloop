@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meloop · 기록하기</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/record.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">Meloop</a>
+
+    <form class="search-bar" action="search.html" method="get" role="search">
+      <input type="search" name="q" placeholder="곡 제목이나 아티스트를 검색해 보세요" aria-label="곡 검색" autocomplete="off">
+    </form>
+
+    <nav class="user-menu" aria-label="메인 메뉴">
+      <a href="index.html" class="menu-link">홈</a>
+      <a href="record.html" class="menu-link" aria-current="page">기록하기</a>
+      <a href="history.html" class="menu-link">기록 목록</a>
+      <a href="statistics.html" class="menu-link">통계</a>
+    </nav>
+  </header>
+
+  <main class="record-page">
+    <h1>들은 곡 기록하기</h1>
+    <p id="notice" class="notice"></p>
+
+    <div class="record-layout">
+
+      <!-- 왼쪽: 곡 찾기 -->
+      <section class="finder" aria-labelledby="finderTitle">
+        <h2 id="finderTitle">1. 곡 찾기</h2>
+        <form id="searchForm" class="finder-form" role="search">
+          <input type="search" id="searchInput" placeholder="곡 제목이나 아티스트" aria-label="기록할 곡 검색" autocomplete="off">
+          <button type="submit" class="btn btn-small">검색</button>
+        </form>
+        <p id="searchStatus" class="status" role="status" aria-live="polite"></p>
+        <ul id="searchResults" class="pick-list"></ul>
+      </section>
+
+      <!-- 오른쪽: 기록 작성 -->
+      <form id="recordForm" class="record-form" aria-labelledby="formTitle">
+        <h2 id="formTitle">2. 기록 작성</h2>
+
+        <div class="cover-box" id="coverBox"></div>
+
+        <label class="field">
+          <span>곡 제목</span>
+          <input type="text" id="titleInput" maxlength="100" required>
+        </label>
+
+        <label class="field">
+          <span>아티스트</span>
+          <input type="text" id="artistInput" maxlength="100" required>
+        </label>
+
+        <label class="field">
+          <span>들은 날짜·시간</span>
+          <input type="datetime-local" id="dateInput" required>
+        </label>
+
+        <fieldset class="field">
+          <legend>그때의 기분</legend>
+          <div class="choices" id="moodBox"></div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>들은 상황</legend>
+          <div class="choices" id="situationBox"></div>
+        </fieldset>
+
+        <!-- 검색에서 고른 곡의 정보 (화면에는 안 보임) -->
+        <input type="hidden" id="externalIdInput">
+        <input type="hidden" id="artworkInput">
+
+        <button type="submit" class="btn">기록 저장</button>
+
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+        <div id="afterSave" class="after-save" hidden>
+          <a href="index.html">홈으로</a>
+          <a href="record.html">또 기록하기</a>
+        </div>
+      </form>
+
+    </div>
+  </main>
+
+  <!-- 순서 중요: 검색 모듈 → 페이지 스크립트 -->
+  <script src="js/api/musicApi.js"></script>
+  <script src="js/pages/record.js"></script>
+</body>
+</html>
