@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meloop · 기록 목록</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">Meloop</a>
+
+    <form class="search-bar" action="search.html" method="get" role="search">
+      <input type="search" name="q" placeholder="곡 제목이나 아티스트를 검색해 보세요" aria-label="곡 검색" autocomplete="off">
+    </form>
+
+    <nav class="user-menu" aria-label="메인 메뉴">
+      <a href="index.html" class="menu-link">홈</a>
+      <a href="record.html" class="menu-link">기록하기</a>
+      <a href="history.html" class="menu-link" aria-current="page">기록 목록</a>
+      <a href="statistics.html" class="menu-link">통계</a>
+    </nav>
+  </header>
+
+  <main>
+    <section aria-labelledby="historyTitle">
+      <div class="head">
+        <h2 id="historyTitle">기록 목록</h2>
+        <span id="historyCount"></span>
+      </div>
+      <ul class="log" id="historyList"></ul>
+    </section>
+  </main>
+
+  <script src="js/pages/history.js"></script>
+</body>
+</html>
