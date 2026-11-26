@@ -2,17 +2,17 @@ drop DATABASE IF EXISTS meloop;
 create DATABASE meloop;
 USE meloop;
 
-create table artists (
-    artists_id int auto_increment primary key,
+create table artist (
+    artist_id int auto_increment primary key,
     name varchar(100) not null unique 
 );
 
 create table song (
     song_id int auto_increment primary KEY,
-    title varchar(100) not null UNIQUE,
-    artists_id int not null,
-    UNIQUE (title, artists_id),
-    foreign key (artists_id) references artists(artists_id)
+    title varchar(100) not null,
+    artist_id int not null,
+    UNIQUE (title, artist_id),
+    foreign key (artist_id) references artist(artist_id)
 );
 
 create table mood(
