@@ -1,8 +1,8 @@
 // iTunes 검색 API 주소
 const ITUNES_URL = "https://itunes.apple.com/search";
 
-// 곡을 검색하는 함수 (search.js에서 이 함수를 사용함)
-// 한국 스토어(kr)에서 먼저 찾고, 결과가 없으면 미국 스토어(us)에서 한 번 더 찾음
+// 곡을 검색하는 함수 (search.js에서 사용함)
+// 한국 스토어(kr)에서 먼저 찾고, 결과가 없으면 미국 스토어(us)에서 다시 찾음
 async function searchMusic(keyword) {
   let songs = await requestItunes(keyword, "kr");
 
@@ -13,45 +13,40 @@ async function searchMusic(keyword) {
   return songs;
 }
 
-// 국가(country)를 정해서 iTunes에 검색을 요청하는 함수
-// 브라우저가 iTunes에 직접 fetch하면 CORS 때문에 막힐 수 있어서,
-// <script> 태그로 불러오는 방식(JSONP)을 사용함.
-// iTunes가 결과를 callback 이름의 함수에 담아서 실행해 줌.
+// iTunes에 검색을 요청하는 함수
+// fetch는 CORS 때문에 막힐 수 있어서 <script> 태그로 불러오는 방식(JSONP)을 사용함
+// 1. 결과를 받을 함수를 만들어 둠
+// 2. <script> 태그를 화면에 붙이면 iTunes가 그 함수를 실행시켜 줌
 function requestItunes(keyword, country) {
   return new Promise(function (resolve, reject) {
+    // 함수 이름이 겹치지 않게 현재 시간을 붙임
     const callbackName = "handleItunes" + Date.now();
-    const script = document.createElement("script");
 
-    // 정리 작업: 쓴 script 태그와 함수를 지움
-    function cleanUp() {
-      clearTimeout(timer);
-      script.remove();
-      delete window[callbackName];
-    }
-
-    // 8초 안에 답이 없으면 실패 처리
-    const timer = setTimeout(function () {
-      cleanUp();
-      reject(new Error("검색 시간이 초과됐어요."));
-    }, 8000);
-
-    // iTunes가 결과를 보내면 이 함수가 실행됨
+    // iTunes가 결과를 보내면 실행되는 함수
     window[callbackName] = function (data) {
-      cleanUp();
+      script.remove();                 // 다 쓴 script 태그 삭제
+      delete window[callbackName];     // 임시 함수 삭제
       resolve(makeSongList(data.results));
     };
 
-    // 불러오기 자체가 실패했을 때
-    script.onerror = function () {
-      cleanUp();
-      reject(new Error("iTunes에 연결하지 못했어요."));
-    };
-
-    script.src = ITUNES_URL
+    // 요청 주소 만들기
+    const url = ITUNES_URL
       + "?term=" + encodeURIComponent(keyword)
       + "&media=music&entity=song&limit=20"
       + "&country=" + country
       + "&callback=" + callbackName;
+
+    // script 태그를 만들어서 붙이면 요청이 시작됨
+    const script = document.createElement("script");
+    script.src = url;
+
+    // 불러오기에 실패했을 때
+    script.onerror = function () {
+      script.remove();
+      delete window[callbackName];
+      reject(new Error("iTunes에 연결하지 못했어요."));
+    };
+
     document.body.appendChild(script);
   });
 }
