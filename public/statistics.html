@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meloop · 통계</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/statistics.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">Meloop</a>
+
+    <form class="search-bar" action="search.html" method="get" role="search">
+      <input type="search" name="q" placeholder="곡 제목이나 아티스트를 검색해 보세요" aria-label="곡 검색" autocomplete="off">
+    </form>
+
+    <nav class="user-menu" aria-label="메인 메뉴">
+      <a href="index.html" class="menu-link">홈</a>
+      <a href="record.html" class="menu-link">기록하기</a>
+      <a href="history.html" class="menu-link">기록 목록</a>
+      <a href="statistics.html" class="menu-link" aria-current="page">통계</a>
+    </nav>
+  </header>
+
+  <main class="stats-page">
+    <div class="head">
+      <h1>나의 청취 통계</h1>
+      <!-- 기간 선택: 누르면 해당 기간의 기록으로 다시 계산 -->
+      <div class="period" id="periodBox" role="group" aria-label="기간 선택">
+        <button type="button" class="btn btn-small" data-period="all" aria-pressed="true">전체</button>
+        <button type="button" class="btn btn-small" data-period="month" aria-pressed="false">이번 달</button>
+      </div>
+    </div>
+
+    <p id="statsMessage" class="status" role="status" aria-live="polite"></p>
+
+    <!-- 요약 -->
+    <section class="facts" aria-label="청취 요약">
+      <div class="fact"><b id="sumCount">0건</b><span>청취 기록</span></div>
+      <div class="fact"><b id="sumSongs">0곡</b><span>들은 곡</span></div>
+      <div class="fact"><b id="sumArtists">0명</b><span>들은 아티스트</span></div>
+    </section>
+
+    <div class="stat-grid">
+      <section class="stat-card" aria-labelledby="moodTitle">
+        <h2 id="moodTitle">기분 순위</h2>
+        <ul class="rank" id="moodRank"></ul>
+      </section>
+
+      <section class="stat-card" aria-labelledby="situationTitle">
+        <h2 id="situationTitle">상황 순위</h2>
+        <ul class="rank" id="situationRank"></ul>
+      </section>
+
+      <section class="stat-card" aria-labelledby="artistTitle">
+        <h2 id="artistTitle">많이 들은 아티스트 TOP 5</h2>
+        <ul class="rank" id="artistRank"></ul>
+      </section>
+
+      <section class="stat-card" aria-labelledby="songTitle">
+        <h2 id="songTitle">많이 들은 곡 TOP 5</h2>
+        <ul class="rank" id="songRank"></ul>
+      </section>
+
+      <section class="stat-card" aria-labelledby="timeTitle">
+        <h2 id="timeTitle">시간대별 청취</h2>
+        <ul class="rank" id="timeRank"></ul>
+      </section>
+
+      <section class="stat-card" aria-labelledby="comboTitle">
+        <h2 id="comboTitle">자주 같이 나온 기분·상황 TOP 3</h2>
+        <ul class="rank" id="comboRank"></ul>
+      </section>
+    </div>
+  </main>
+
+  <!-- 순서 중요: 서버 모듈 → 페이지 스크립트 -->
+  <script src="js/api/meloopApi.js"></script>
+  <script src="js/pages/statistics.js"></script>
+</body>
+</html>
