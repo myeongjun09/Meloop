@@ -111,3 +111,26 @@
   .summary { grid-template-columns: 1fr; }
   .two-col { grid-template-columns: 1fr; }
 }
+
+/* 기록이 없을 때 안내 문구: 칸 전체 너비를 쓰고 줄바꿈이 자연스럽게 */
+.log li.empty {
+  display: block;
+  grid-column: 1 / -1;
+  width: 100%;
+  padding: 24px 16px;
+  text-align: center;
+  line-height: 1.6;
+  word-break: keep-all;
+  font-weight: normal;
+}
+
+.log li .btn-small {
+  margin-top: 8px;
+  padding: 4px 14px;
+  font-size: 12px;
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  opacity: 0.7;
+}
+.log li .btn-small:hover { opacity: 1; }
