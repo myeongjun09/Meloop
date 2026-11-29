@@ -1,56 +1,48 @@
 // history.html(기록 목록)에서 쓰는 코드
-// 저장된 기록을 최신순으로 모두 보여주고, 하나씩 삭제할 수 있음
+// 서버(DB)에서 기록을 불러와 최신순으로 모두 보여주고, 하나씩 삭제할 수 있음
 
 const historyList = document.getElementById("historyList");
 const historyCount = document.getElementById("historyCount");
 
 showHistory();
 
-// 저장된 기록을 불러오는 함수
-// 나중에 서버를 만들면 이 함수 안을 fetch로 바꾸면 됨
-function loadRecords() {
+// 서버에서 기록을 받아 전체 목록을 화면에 그리는 함수
+async function showHistory() {
+  let records;
+
   try {
-    return JSON.parse(localStorage.getItem("meloopRecords") || "[]");
+    records = await getLogs();       // meloopApi.js의 함수 (서버가 최신순으로 보내 줌)
   } catch (error) {
-    return [];
+    console.log(error);
+    historyCount.textContent = "";
+    showMessage(error.message);
+    return;
   }
-}
-
-// 기록을 저장하는 함수 (삭제 후 다시 저장할 때 씀)
-function saveRecords(records) {
-  localStorage.setItem("meloopRecords", JSON.stringify(records));
-}
-
-// 전체 기록을 최신순으로 화면에 그리는 함수
-function showHistory() {
-  const records = loadRecords();
 
   historyList.textContent = "";
   historyCount.textContent = "총 " + records.length + "건";
 
   if (records.length === 0) {
-    const empty = document.createElement("li");
-    empty.className = "empty";
-    empty.textContent = "아직 기록이 없어요. '기록하기'에서 첫 곡을 남겨 보세요.";
-    historyList.appendChild(empty);
+    showMessage("아직 기록이 없어요. '기록하기'에서 첫 곡을 남겨 보세요.");
     return;
   }
 
-  // 삭제할 때 원래 위치를 알아야 해서, 번호(index)를 같이 들고 정렬함
-  const items = records.map(function (record, index) {
-    return { record: record, index: index };
-  });
-  items.sort(function (a, b) {
-    return String(b.record.listenedAt || "").localeCompare(String(a.record.listenedAt || ""));
-  });
-
-  for (const item of items) {
-    historyList.appendChild(createItem(item.record, item.index));
+  for (const record of records) {
+    historyList.appendChild(createItem(record));
   }
 }
 
+// 목록 자리에 안내 문구 한 줄을 보여주는 함수
+function showMessage(text) {
+  historyList.textContent = "";
+  const li = document.createElement("li");
+  li.className = "empty";
+  li.textContent = text;
+  historyList.appendChild(li);
+}
+
 // 기록 하나를 목록의 한 줄(li)로 만드는 함수
-function createItem(record, index) {
+function createItem(record) {
   const li = document.createElement("li");
 
   const cover = document.createElement("div");
@@ -88,13 +80,13 @@ function createItem(record, index) {
   tags.appendChild(moodTag);
   tags.appendChild(situationTag);
 
-  // 삭제 버튼
+  // 삭제 버튼: DB의 기록 번호(log_id)로 삭제를 요청함
   const remove = document.createElement("button");
   remove.type = "button";
   remove.className = "btn btn-small";
   remove.textContent = "삭제";
   remove.addEventListener("click", function () {
-    deleteRecord(index, record.title);
+    handleDelete(record, remove);
   });
 
   info.appendChild(title);
@@ -104,7 +96,7 @@ function createItem(record, index) {
 
   const when = document.createElement("div");
   when.className = "when";
-  when.textContent = formatDate(String(record.listenedAt || ""));
+  when.textContent = formatDate(record.listenedAt);
 
   li.appendChild(cover);
   li.appendChild(info);
@@ -113,16 +105,22 @@ function createItem(record, index) {
   return li;
 }
 
-// 기록 하나를 삭제하는 함수 (확인창을 먼저 띄움)
-function deleteRecord(index, title) {
-  if (!confirm("'" + title + "' 기록을 삭제할까요?")) {
+// 삭제 버튼을 눌렀을 때 실행되는 함수 (확인창을 먼저 띄움)
+async function handleDelete(record, button) {
+  if (!confirm("'" + record.title + "' 기록을 삭제할까요?")) {
     return;
   }
 
-  const records = loadRecords();
-  records.splice(index, 1);   // index 위치의 기록 1개를 지움
-  saveRecords(records);
-  showHistory();
+  button.disabled = true;   // 같은 삭제 요청이 두 번 가지 않도록 잠금
+
+  try {
+    await deleteLog(record.id);      // meloopApi.js의 함수
+    showHistory();                   // 목록을 다시 불러와서 그림
+  } catch (error) {
+    console.log(error);
+    alert("삭제에 실패했어요: " + error.message);
+    button.disabled = false;
+  }
 }
 
 // "2026-11-26 08:30:00" → "2026.11.26 08:30" 으로 바꾸는 함수
