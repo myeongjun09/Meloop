@@ -76,7 +76,7 @@
         <input type="hidden" id="externalIdInput">
         <input type="hidden" id="artworkInput">
 
-        <button type="submit" class="btn">기록 저장</button>
+        <button type="submit" class="btn" id="saveButton">기록 저장</button>
 
         <p id="message" class="message" role="status" aria-live="polite"></p>
         <div id="afterSave" class="after-save" hidden>
@@ -88,8 +88,9 @@
     </div>
   </main>
 
-  <!-- 순서 중요: 검색 모듈 → 페이지 스크립트 -->
+  <!-- 순서 중요: 검색 모듈, 서버 모듈 → 페이지 스크립트 -->
   <script src="js/api/musicApi.js"></script>
+  <script src="js/api/meloopApi.js"></script>
   <script src="js/pages/record.js"></script>
 </body>
 </html>
